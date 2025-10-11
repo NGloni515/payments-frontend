@@ -6,7 +6,8 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
-import { ChakraProvider, defaultSystem, Box, Heading, Text, Code } from "@chakra-ui/react";
+import { ChakraProvider, Box, Heading, Text, Code } from "@chakra-ui/react";
+import { corporateSystem } from "./shared/theme";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -34,7 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <ChakraProvider value={defaultSystem}>
+        <ChakraProvider value={corporateSystem}>
           {children}
         </ChakraProvider>
         <ScrollRestoration />
