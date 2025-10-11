@@ -2,8 +2,15 @@
 
 import { defineConfig } from '@chakra-ui/react';
 
+import { buttonRecipe } from './recipes/button.recipe';
+import { inputRecipe } from './recipes/input.recipe';
+
 export const corporateTheme = defineConfig({
   theme: {
+    recipes: {
+      button: buttonRecipe,
+      input: inputRecipe,
+    },
     tokens: {
       colors: {
         brandBase: {
