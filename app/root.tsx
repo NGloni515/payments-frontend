@@ -6,6 +6,7 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { ChakraProvider, defaultSystem, Box, Heading, Text, Code } from "@chakra-ui/react";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -33,7 +34,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        <ChakraProvider value={defaultSystem}>
+          {children}
+        </ChakraProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -62,14 +65,14 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+    <Box pt="16" p="4" maxW="container.xl" mx="auto">
+      <Heading as="h1">{message}</Heading>
+      <Text>{details}</Text>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
+        <Box as="pre" w="full" p="4" overflowX="auto" mt="4">
+          <Code>{stack}</Code>
+        </Box>
       )}
-    </main>
+    </Box>
   );
 }
