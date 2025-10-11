@@ -1,7 +1,6 @@
 export const PATHS = {
   // Public routes
   HOME: '/',
-  THEME: '/theme',
   AUTH: {
     SIGNIN: '/auth/signin',
     SIGNUP: '/auth/signup',
@@ -9,4 +8,5 @@ export const PATHS = {
   },
 
   // Protected routes
+  DASHBOARD: '/dashboard',
 };

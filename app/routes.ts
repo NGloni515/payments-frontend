@@ -9,7 +9,6 @@ import { PATHS } from './shared/path';
 
 export default [
   index('routes/home.tsx'),
-  route(PATHS.THEME, 'routes/theme.tsx'),
   layout('routes/auth.layout.tsx', [
     route(PATHS.AUTH.SIGNIN, 'routes/auth.signin.tsx'),
     route(PATHS.AUTH.SIGNUP, 'routes/auth.signup.tsx'),

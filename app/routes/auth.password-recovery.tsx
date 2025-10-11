@@ -1,12 +1,15 @@
 import { Heading, Stack, Text, Box } from '@chakra-ui/react';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 
 import { passwordRecoverySchema } from '~/auth/auth.schema';
+import authService from '~/auth/auth.service';
 import Button from '~/shared/components/button';
 import Card from '~/shared/components/card';
 import FormInput from '~/shared/form/form-input';
+import { HttpServiceError } from '~/shared/utils';
 
 import type { Route } from './+types/auth.password-recovery';
 import type { JSX } from 'react';
@@ -20,20 +23,39 @@ export function meta(_args: Route.MetaArgs): Route.MetaDescriptors {
 }
 
 export default function PasswordRecovery(): JSX.Element {
+  const [error, setError] = useState<string>('');
+  const [success, setSuccess] = useState<string>('');
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    reset,
   } = useForm<PasswordRecoveryFormData>({
     resolver: yupResolver(passwordRecoverySchema),
   });
 
   const onSubmit = handleSubmit(
     async (data: PasswordRecoveryFormData): Promise<void> => {
-      // Aquí iría la lógica de recuperación de contraseña
-      console.log('Password recovery data:', data);
-      // Simular delay de API
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      try {
+        setError('');
+        setSuccess('');
+        const response = await authService.passwordRecovery(data);
+        setSuccess(
+          response.message ||
+            'Se han enviado las instrucciones de recuperación a tu email.'
+        );
+        reset();
+      } catch (err) {
+        if (err instanceof HttpServiceError) {
+          setError(err.message);
+        } else {
+          setError(
+            'Error al procesar la solicitud. Por favor, intenta de nuevo.'
+          );
+        }
+        console.error('Error en recuperación de contraseña:', err);
+      }
     }
   );
 
@@ -55,6 +77,30 @@ export default function PasswordRecovery(): JSX.Element {
           }}
         >
           <Stack gap={4}>
+            {error && (
+              <Box
+                bg="red.50"
+                color="red.600"
+                p={3}
+                borderRadius="md"
+                fontSize="sm"
+              >
+                {error}
+              </Box>
+            )}
+
+            {success && (
+              <Box
+                bg="green.50"
+                color="green.600"
+                p={3}
+                borderRadius="md"
+                fontSize="sm"
+              >
+                {success}
+              </Box>
+            )}
+
             <FormInput
               name="email"
               label="Email"
