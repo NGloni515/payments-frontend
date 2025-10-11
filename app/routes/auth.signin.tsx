@@ -1,6 +1,5 @@
 import { Heading, Stack, Text, Box } from '@chakra-ui/react';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 
@@ -8,6 +7,7 @@ import { signInSchema } from '~/auth/auth.schema';
 import authService from '~/auth/auth.service';
 import Button from '~/shared/components/button';
 import Card from '~/shared/components/card';
+import { toaster } from '~/shared/components/ui/toaster';
 import FormInput from '~/shared/form/form-input';
 import { HttpServiceError } from '~/shared/utils';
 
@@ -24,7 +24,6 @@ export function meta(_args: Route.MetaArgs): Route.MetaDescriptors {
 
 export default function SignIn(): JSX.Element {
   const navigate = useNavigate();
-  const [error, setError] = useState<string>('');
 
   const {
     register,
@@ -35,19 +34,37 @@ export default function SignIn(): JSX.Element {
   });
 
   const onSubmit = handleSubmit(async (data: SignInFormData): Promise<void> => {
+    const toastId = 'signin-toast';
+
+    toaster.loading({
+      id: toastId,
+      title: 'Iniciando sesión',
+      description: 'Por favor espera un momento...',
+    });
+
     try {
-      setError('');
       const response = await authService.signIn(data);
       console.log('Inicio de sesión exitoso:', response);
-      // Redirigir al home después del login exitoso
+
+      toaster.update(toastId, {
+        title: '¡Bienvenido!',
+        description: 'Has iniciado sesión exitosamente',
+        type: 'success',
+        duration: 3000,
+      });
+
       await Promise.resolve(navigate('/'));
     } catch (err) {
       if (err instanceof HttpServiceError) {
-        setError(err.message);
-      } else {
-        setError('Error al iniciar sesión. Por favor, intenta de nuevo.');
+        console.error('Error en inicio de sesión:', err);
       }
-      console.error('Error en inicio de sesión:', err);
+
+      toaster.update(toastId, {
+        title: 'Error al iniciar sesión',
+        description: 'Por favor, intenta de nuevo.',
+        type: 'error',
+        duration: 5000,
+      });
     }
   });
 
@@ -67,18 +84,6 @@ export default function SignIn(): JSX.Element {
           }}
         >
           <Stack gap={4}>
-            {error && (
-              <Box
-                bg="red.50"
-                color="red.600"
-                p={3}
-                borderRadius="md"
-                fontSize="sm"
-              >
-                {error}
-              </Box>
-            )}
-
             <FormInput
               name="email"
               label="Email"

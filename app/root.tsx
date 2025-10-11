@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
 } from 'react-router';
 
+import { Toaster } from './shared/components/ui/toaster';
 import { corporateSystem } from './shared/theme';
 
 import type { Route } from './+types/root';
@@ -41,7 +42,10 @@ export function Layout({
         <Links />
       </head>
       <body>
-        <ChakraProvider value={corporateSystem}>{children}</ChakraProvider>
+        <ChakraProvider value={corporateSystem}>
+          {children}
+          <Toaster />
+        </ChakraProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
