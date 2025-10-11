@@ -14,4 +14,7 @@ export default [
     route(PATHS.AUTH.SIGNUP, 'routes/auth.signup.tsx'),
     route(PATHS.AUTH.PASSWORD_RECOVERY, 'routes/auth.password-recovery.tsx'),
   ]),
+  layout('routes/main.layout.tsx', [
+    route(PATHS.DASHBOARD, 'routes/dashboard.tsx'),
+  ]),
 ] satisfies RouteConfig;
