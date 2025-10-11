@@ -23,7 +23,7 @@ interface MessageResponse {
 
 export const authService = {
   async signIn(data: SignInFormData): Promise<AuthResponse> {
-    const response = await fetch(`${API_BASE_URL}/auth/signin`, {
+    const response = await fetch(`${API_BASE_URL}/auth/local/signin`, {
       method: 'POST',
       headers: getHeaders(),
       body: JSON.stringify(data),
@@ -39,7 +39,7 @@ export const authService = {
   },
 
   async signUp(data: SignUpFormData): Promise<AuthResponse> {
-    const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+    const response = await fetch(`${API_BASE_URL}/auth/local/signup`, {
       method: 'POST',
       headers: getHeaders(),
       body: JSON.stringify(data),

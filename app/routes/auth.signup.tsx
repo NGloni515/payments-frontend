@@ -9,6 +9,7 @@ import Button from '~/shared/components/button';
 import Card from '~/shared/components/card';
 import { toaster } from '~/shared/components/ui/toaster';
 import FormInput from '~/shared/form/form-input';
+import { PATHS } from '~/shared/path';
 import { HttpServiceError } from '~/shared/utils';
 
 import type { Route } from './+types/auth.signup';
@@ -53,7 +54,7 @@ export default function SignUp(): JSX.Element {
         duration: 3000,
       });
 
-      await Promise.resolve(navigate('/'));
+      await Promise.resolve(navigate(PATHS.DASHBOARD));
     } catch (err) {
       if (err instanceof HttpServiceError) {
         console.error('Error en registro:', err);

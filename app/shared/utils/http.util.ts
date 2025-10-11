@@ -47,8 +47,5 @@ export function getHeaders(includeAuth = false): HeadersInit {
 }
 
 export function getApiBaseUrl(): string {
-  return (
-    (import.meta.env.VITE_API_URL as string | undefined) ||
-    'http://localhost:3000/api'
-  );
+  return (import.meta.env.VITE_API_URL as string | undefined) || '';
 }
