@@ -1,0 +1,10 @@
+build
+node_modules
+.react-router
+public/build
+dist
+*.log
+package-lock.json
+.DS_Store
+coverage
+

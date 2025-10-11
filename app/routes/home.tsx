@@ -1,16 +1,22 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
-import { Box, Button, Container, Stack, Heading, Text } from "@chakra-ui/react";
-import { Link } from "react-router";
+import { Box, Button, Container, Stack, Heading, Text } from '@chakra-ui/react';
+import { Link } from 'react-router';
 
-export function meta({}: Route.MetaArgs) {
+import { Welcome } from '../welcome/welcome';
+
+import type { Route } from './+types/home';
+import type { JSX } from 'react';
+
+export function meta(_args: Route.MetaArgs): Route.MetaDescriptors {
   return [
-    { title: "Payments Frontend - Corporate Theme Demo" },
-    { name: "description", content: "Demo del tema Corporate de DaisyUI adaptado para Chakra UI v3" },
+    { title: 'Payments Frontend - Corporate Theme Demo' },
+    {
+      name: 'description',
+      content: 'Demo del tema Corporate de DaisyUI adaptado para Chakra UI v3',
+    },
   ];
 }
 
-export default function Home() {
+export default function Home(): JSX.Element {
   return (
     <Stack gap={8}>
       <Welcome />
@@ -21,8 +27,9 @@ export default function Home() {
               🎨 Demo del Tema Corporate
             </Heading>
             <Text color="base.content">
-              Explora la implementación del tema "Corporate" de DaisyUI adaptado para Chakra UI v3.
-              Ve todos los colores, componentes y configuraciones en acción.
+              Explora la implementación del tema &ldquo;Corporate&rdquo; de
+              DaisyUI adaptado para Chakra UI v3. Ve todos los colores,
+              componentes y configuraciones en acción.
             </Text>
             <Link to="/theme">
               <Button colorScheme="primary" size="lg">

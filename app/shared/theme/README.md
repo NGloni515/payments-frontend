@@ -13,17 +13,20 @@ Este directorio contiene la implementación del tema "Corporate" de DaisyUI para
 Los siguientes colores están definidos en el tema:
 
 ### Colores Principales
+
 - **Primary**: `#3B82F6` (Azul principal)
 - **Secondary**: `#64748B` (Gris azulado)
 - **Accent**: `#14B8A6` (Verde azulado/teal)
 
 ### Colores Base
+
 - **Base 100**: `#FFFFFF` (Blanco puro)
 - **Base 200**: `#EDEDED` (Gris muy claro)
 - **Base 300**: `#DBDBDB` (Gris claro)
 - **Base Content**: `#393939` (Gris oscuro para texto)
 
 ### Colores de Estado
+
 - **Info**: `#0EA5E9` (Azul información)
 - **Success**: `#22C55E` (Verde éxito)
 - **Warning**: `#F59E0B` (Amarillo advertencia)
@@ -32,6 +35,7 @@ Los siguientes colores están definidos en el tema:
 ## Configuración de Bordes y Radios
 
 Basado en el tema original de DaisyUI:
+
 - **Radio Selector**: 2rem
 - **Radio Field**: 1rem
 - **Radio Box**: 0.5rem
@@ -89,8 +93,8 @@ export const corporateTheme = {
     // Agregar nuevos colores aquí
     custom: {
       500: '#FF6B6B',
-      content: '#FFFFFF'
-    }
+      content: '#FFFFFF',
+    },
   },
   // Otras configuraciones...
 };

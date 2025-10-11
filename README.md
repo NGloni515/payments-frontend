@@ -34,6 +34,56 @@ npm run dev
 
 Your application will be available at `http://localhost:5173`.
 
+## Code Quality
+
+### Linting
+
+This project uses ESLint with TypeScript support and React best practices.
+
+**Key Rules:**
+
+- ⚠️ **Function Return Types**: Functions must have explicit return types (warning)
+- 📦 **Import Order**: Imports are automatically sorted and grouped
+  - External packages (alphabetically)
+  - Internal imports
+  - Type imports
+  - Blank lines between groups
+
+Run the linter:
+
+```bash
+# Check for linting errors
+npm run lint
+
+# Fix auto-fixable errors (imports, formatting, etc.)
+npm run lint:fix
+```
+
+### Formatting
+
+Code formatting is handled by Prettier. Format your code:
+
+```bash
+# Format all files
+npm run format
+
+# Check if files are formatted
+npm run format:check
+```
+
+### VS Code Setup
+
+The project includes VS Code settings that will:
+
+- Format files automatically on save
+- Run ESLint auto-fix on save
+- Use Prettier as the default formatter
+
+Make sure you have these extensions installed:
+
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+
 ## Building for Production
 
 Create a production build:

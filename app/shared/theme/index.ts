@@ -1,4 +1,5 @@
 import { createSystem, defaultConfig } from '@chakra-ui/react';
+
 import { corporateTheme } from './corporateTheme';
 
 // Crear el sistema de tema personalizado para Chakra UI v3
