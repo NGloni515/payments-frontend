@@ -1,6 +1,6 @@
 import { Field } from '@chakra-ui/react';
 
-import Input from '~/shared/components/input';
+import Input from '~/shared/components/ui/input';
 
 import type { JSX } from 'react';
 import type { FieldError, UseFormRegister } from 'react-hook-form';

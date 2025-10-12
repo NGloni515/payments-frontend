@@ -5,8 +5,8 @@ import { Link } from 'react-router';
 
 import { passwordRecoverySchema } from '~/auth/auth.schema';
 import authService from '~/auth/auth.service';
-import Button from '~/shared/components/button';
-import Card from '~/shared/components/card';
+import Button from '~/shared/components/ui/button';
+import Card from '~/shared/components/ui/card';
 import { toaster } from '~/shared/components/ui/toaster';
 import FormInput from '~/shared/form/form-input';
 import { HttpServiceError } from '~/shared/utils';
