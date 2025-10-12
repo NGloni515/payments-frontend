@@ -1,0 +1,8 @@
+build
+node_modules
+.react-router
+public/build
+dist
+*.config.js
+*.config.ts
+
