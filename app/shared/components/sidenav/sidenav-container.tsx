@@ -10,10 +10,6 @@ export function SidenavContainer({
   children,
   sidenav,
 }: SidenavContainerProps): React.ReactNode {
-  const bg = 'gray.900';
-  const borderColor = 'gray.700';
-  const mainBg = 'gray.800';
-
   return (
     <Grid
       templateAreas={`'sidebar main'`}
@@ -34,11 +30,11 @@ export function SidenavContainer({
           top={0}
           w="full"
           borderRight="1px solid"
-          borderColor={borderColor}
+          borderColor="brandBase.300"
           p="0"
           height="100vh"
           overflow="hidden"
-          bg={bg}
+          bg="brandBase.100"
           transition="all 0.3s ease"
           boxShadow="sm"
         >
@@ -55,11 +51,11 @@ export function SidenavContainer({
                 background: 'transparent',
               },
               '&::-webkit-scrollbar-thumb': {
-                background: 'var(--chakra-colors-gray-300)',
+                background: '#3B82F6',
                 borderRadius: '2px',
               },
               '&::-webkit-scrollbar-thumb:hover': {
-                background: 'var(--chakra-colors-gray-400)',
+                background: '#3B82F6',
               },
             }}
           >
@@ -73,7 +69,7 @@ export function SidenavContainer({
         area="main"
         p="0"
         w="100%"
-        bg={mainBg}
+        bg="brandBase.300"
         minH="100vh"
         transition="all 0.3s ease"
       >
@@ -89,11 +85,11 @@ export function SidenavContainer({
               background: 'transparent',
             },
             '&::-webkit-scrollbar-thumb': {
-              background: 'var(--chakra-colors-gray-300)',
+              background: '#3B82F6',
               borderRadius: '3px',
             },
             '&::-webkit-scrollbar-thumb:hover': {
-              background: 'var(--chakra-colors-gray-400)',
+              background: '#3B82F6',
             },
           }}
         >

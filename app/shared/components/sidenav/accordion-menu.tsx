@@ -7,10 +7,10 @@ import {
   Text,
   Badge,
 } from '@chakra-ui/react';
-import { FaChevronDown } from 'react-icons/fa';
 import { useLocation } from 'react-router';
 
-import { Tooltip } from '~/components/ui/tooltip';
+import { Tooltip } from '~/shared/components/ui/tooltip';
+import { ICONS } from '~/shared/constants/icons';
 
 import { type SidenavItem } from './sidenav-items';
 
@@ -38,7 +38,7 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
       <Badge
         ml="auto"
         variant={badge.variant || 'solid'}
-        colorScheme={badge.color || 'green'}
+        colorScheme={badge.color || 'blue'}
         fontSize="xs"
         borderRadius="full"
         minW={badge.count ? '20px' : '8px'}
@@ -73,16 +73,18 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
         <Accordion.ItemTrigger
           px="16px"
           py="14px"
-          bgColor={isMenuItemActive(item) ? 'green.100' : 'transparent'}
+          bgColor={isMenuItemActive(item) ? 'brandBase.200' : 'transparent'}
           borderRadius="lg"
           _hover={{
-            bg: 'green.50',
-            borderColor: 'green.300',
+            bg: 'brandBase.200',
+            borderColor: 'brandBase.300',
             transform: 'translateX(2px)',
           }}
           transition="all 0.2s ease"
           border="1px solid"
-          borderColor={isMenuItemActive(item) ? 'green.200' : 'transparent'}
+          borderColor={
+            isMenuItemActive(item) ? 'brandPrimary.500' : 'transparent'
+          }
           opacity={item.disabled ? 0.5 : 1}
           cursor={item.disabled ? 'not-allowed' : 'pointer'}
         >
@@ -91,12 +93,20 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
               <Icon
                 boxSize="5"
                 as={item.icon}
-                color={isMenuItemActive(item) ? 'green.600' : 'gray.600'}
+                color={
+                  isMenuItemActive(item)
+                    ? 'brandPrimary.500'
+                    : 'brandSecondary.500'
+                }
               />
               <Text
                 ml={3}
                 fontWeight={isMenuItemActive(item) ? 'semibold' : 'medium'}
-                color={isMenuItemActive(item) ? 'green.700' : 'gray.700'}
+                color={
+                  isMenuItemActive(item)
+                    ? 'brandPrimary.500'
+                    : 'brandBase.content'
+                }
               >
                 {item.label}
               </Text>
@@ -104,7 +114,7 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
               {renderBadge(item.badge)}
             </Flex>
           </Box>
-          <FaChevronDown />
+          <ICONS.DROPDOWN />
         </Accordion.ItemTrigger>
 
         <Accordion.ItemContent pb={2} pl={4}>
@@ -118,14 +128,14 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
                 display="block"
                 href={menuItem.disabled ? '#' : menuItem.to}
                 _focus={{
-                  bg: 'green.50',
+                  bg: 'brandBase.200',
                   outline: 'none',
                 }}
                 _hover={{
-                  bg: menuItem.disabled ? 'transparent' : 'green.50',
+                  bg: menuItem.disabled ? 'transparent' : 'brandBase.200',
                   transform: menuItem.disabled ? 'none' : 'translateX(4px)',
                 }}
-                bg={isItemActive(menuItem.to) ? 'green.100' : 'transparent'}
+                bg={isItemActive(menuItem.to) ? 'brandBase.200' : 'transparent'}
                 w="full"
                 borderRadius="md"
                 mb={1}
@@ -142,7 +152,7 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
                     top="0"
                     bottom="0"
                     w="2px"
-                    bg="green.500"
+                    bg="brandPrimary.500"
                     borderRadius="0 1px 1px 0"
                   />
                 )}
@@ -150,7 +160,11 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
                   <Box
                     w="4px"
                     h="4px"
-                    bg={isItemActive(menuItem.to) ? 'green.500' : 'gray.300'}
+                    bg={
+                      isItemActive(menuItem.to)
+                        ? 'brandPrimary.500'
+                        : 'brandBase.300'
+                    }
                     borderRadius="full"
                     mr={3}
                   />
@@ -159,7 +173,11 @@ export function AccordionMenu({ item }: AccordionMenuProps): React.ReactNode {
                     fontWeight={
                       isItemActive(menuItem.to) ? 'semibold' : 'medium'
                     }
-                    color={isItemActive(menuItem.to) ? 'green.700' : 'gray.600'}
+                    color={
+                      isItemActive(menuItem.to)
+                        ? 'brandPrimary.500'
+                        : 'brandBase.content'
+                    }
                   >
                     {menuItem.label}
                   </Text>

@@ -12,13 +12,12 @@ import {
   VStack,
   Portal,
 } from '@chakra-ui/react';
-import { FiChevronDown, FiPlus } from 'react-icons/fi';
 import { useLocation } from 'react-router';
 
-import { Tooltip } from '~/components/ui/tooltip';
+import { Tooltip } from '~/shared/components/ui/tooltip';
+import { ICONS, type IconType } from '~/shared/constants/icons';
 
 import type { JSX } from 'react';
-import type { IconType } from 'react-icons';
 
 export interface SidenavItem {
   icon: IconType;
@@ -62,17 +61,6 @@ export function SidenavItems({
   const pathname = useLocation().pathname;
   const isAble = pathname !== '/dashboard/onboarding';
 
-  // Colores modernos con mejor contraste
-  const activeColor = 'green.600';
-  const inactiveColor = 'gray.500';
-  const activeBg = 'green.50';
-  const hoverBg = 'green.50';
-  const borderColor = 'green.200';
-  const textColor = 'gray.700';
-  const activeTextColor = 'green.700';
-  const popoverBg = 'white';
-  const popoverBorder = 'gray.200';
-
   const isItemActive = (itemPath: string): boolean =>
     pathname === itemPath || pathname.startsWith(itemPath + '/');
 
@@ -86,7 +74,7 @@ export function SidenavItems({
     return (
       <Badge
         variant={badge.variant || 'solid'}
-        colorScheme={badge.color || 'green'}
+        colorScheme={badge.color || 'blue'}
         fontSize="xs"
         borderRadius="full"
         minW={badge.count ? '22px' : '8px'}
@@ -102,7 +90,7 @@ export function SidenavItems({
     );
   };
 
-  const renderNewIndicator = (isNew?: boolean) =>
+  const renderNewIndicator = (isNew?: boolean): JSX.Element | null =>
     isNew ? (
       <Box
         w="8px"
@@ -128,7 +116,7 @@ export function SidenavItems({
     ) : null;
 
   // Componente para menu colapsado
-  const CollapsedMenuItem = ({ item }: { item: SidenavItem }) => {
+  const CollapsedMenuItem = ({ item }: { item: SidenavItem }): JSX.Element => {
     const active = isMenuItemActive(item);
 
     return (
@@ -141,12 +129,12 @@ export function SidenavItems({
             w="65px"
             h="65px"
             borderRadius="xl"
-            bg={active ? activeBg : 'transparent'}
+            bg={active ? 'brandBase.200' : 'transparent'}
             border="2px solid"
-            borderColor={active ? borderColor : 'transparent'}
+            borderColor={active ? 'brandPrimary.500' : 'transparent'}
             transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
             _hover={{
-              bg: active ? activeBg : hoverBg,
+              bg: active ? 'brandBase.200' : 'brandBase.200',
               transform: 'translateY(-1px)',
               shadow: 'md',
             }}
@@ -161,14 +149,14 @@ export function SidenavItems({
                 top="0"
                 bottom="0"
                 w="4px"
-                bg="green.500"
+                bg="brandPrimary.500"
                 borderRadius="0 4px 4px 0"
               />
             )}
             <Icon
               as={item.icon}
               boxSize="20px"
-              color={active ? activeColor : inactiveColor}
+              color={active ? 'brandPrimary.500' : 'brandSecondary.500'}
               transition="all 0.2s"
             />
             {item.isNew && (
@@ -193,9 +181,9 @@ export function SidenavItems({
         <Portal>
           <Popover.Positioner>
             <Popover.Content
-              bg={popoverBg}
+              bg="brandBase.100"
               border="1px solid"
-              borderColor={popoverBorder}
+              borderColor="brandBase.300"
               borderRadius="lg"
               boxShadow="xl"
               w="200px"
@@ -206,10 +194,10 @@ export function SidenavItems({
                   <Text
                     fontSize="xs"
                     fontWeight="semibold"
-                    color={textColor}
+                    color="brandBase.content"
                     px={2}
                     py={1}
-                    bg={'gray.50'}
+                    bg="brandBase.200"
                     borderRadius="md"
                   >
                     {item.label}
@@ -222,12 +210,14 @@ export function SidenavItems({
                       <Link
                         href={mi.disabled ? '#' : mi.to}
                         display="block"
-                        bg={isItemActive(mi.to) ? activeBg : 'transparent'}
+                        bg={
+                          isItemActive(mi.to) ? 'brandBase.200' : 'transparent'
+                        }
                         w="full"
                         borderRadius="lg"
                         transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
                         _hover={{
-                          bg: mi.disabled ? 'transparent' : hoverBg,
+                          bg: mi.disabled ? 'transparent' : 'brandBase.200',
                           transform: mi.disabled ? 'none' : 'translateX(6px)',
                           shadow: mi.disabled ? 'none' : 'sm',
                           textDecoration: 'none',
@@ -236,7 +226,9 @@ export function SidenavItems({
                         opacity={mi.disabled ? 0.5 : 1}
                         border="1px solid"
                         borderColor={
-                          isItemActive(mi.to) ? borderColor : 'transparent'
+                          isItemActive(mi.to)
+                            ? 'brandPrimary.500'
+                            : 'transparent'
                         }
                         position="relative"
                         overflow="hidden"
@@ -248,7 +240,7 @@ export function SidenavItems({
                             top="0"
                             bottom="0"
                             w="3px"
-                            bg="green.500"
+                            bg="brandPrimary.500"
                             borderRadius="0 2px 2px 0"
                           />
                         )}
@@ -256,7 +248,11 @@ export function SidenavItems({
                           <Box
                             w="6px"
                             h="6px"
-                            bg={isItemActive(mi.to) ? 'green.500' : 'gray.300'}
+                            bg={
+                              isItemActive(mi.to)
+                                ? 'brandPrimary.500'
+                                : 'brandBase.300'
+                            }
                             borderRadius="full"
                             mr={2}
                             transition="all 0.2s"
@@ -270,7 +266,9 @@ export function SidenavItems({
                               isItemActive(mi.to) ? 'semibold' : 'medium'
                             }
                             color={
-                              isItemActive(mi.to) ? activeTextColor : textColor
+                              isItemActive(mi.to)
+                                ? 'brandPrimary.500'
+                                : 'brandBase.content'
                             }
                             transition="all 0.2s"
                           >
@@ -326,12 +324,12 @@ export function SidenavItems({
             position="relative"
             overflow="hidden"
             borderRadius="xl"
-            bg={active ? activeBg : 'transparent'}
+            bg={active ? 'brandBase.200' : 'transparent'}
             border="2px solid"
-            borderColor={active ? borderColor : 'transparent'}
+            borderColor={active ? 'brandPrimary.500' : 'transparent'}
             transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
             _hover={{
-              bg: active ? activeBg : hoverBg,
+              bg: active ? 'brandBase.200' : 'brandBase.200',
               transform: 'translateY(-1px)',
               shadow: 'md',
             }}
@@ -345,7 +343,7 @@ export function SidenavItems({
                 top="0"
                 bottom="0"
                 w="4px"
-                bg="green.500"
+                bg="brandPrimary.500"
                 borderRadius="0 4px 4px 0"
               />
             )}
@@ -370,14 +368,14 @@ export function SidenavItems({
                 <Icon
                   as={item.icon}
                   boxSize="20px"
-                  color={active ? activeColor : inactiveColor}
+                  color={active ? 'brandPrimary.500' : 'brandSecondary.500'}
                   transition="all 0.2s"
                 />
                 {!isCollapsed && (
                   <Text
                     ml="4"
                     fontWeight={active ? 'semibold' : 'medium'}
-                    color={active ? activeTextColor : textColor}
+                    color={active ? 'brandPrimary.500' : 'brandBase.content'}
                     fontSize="sm"
                     transition="all 0.2s"
                   >
@@ -389,35 +387,37 @@ export function SidenavItems({
               {/* Botón Agregar */}
               {!isCollapsed && (
                 <Box ml="auto">
-                  <IconButton
-                    aria-label={add.label}
-                    size="sm"
-                    fontSize="16px"
-                    borderRadius="lg"
-                    variant={activeAdd ? 'ghost' : 'ghost'}
-                    colorScheme={activeAdd ? 'green' : undefined}
-                    color={activeAdd ? 'green.500' : 'green.500'}
-                    bg={activeAdd ? 'green.200' : 'transparent'}
-                    border={
-                      activeAdd
-                        ? '1px solid var(--chakra-colors-green-200)'
-                        : 'none'
-                    }
-                    _hover={{
-                      bg: activeAdd ? 'green.300' : 'green.100',
-                      color: activeAdd ? 'white' : 'green.200',
-                      transform: 'scale(1.08)',
-                    }}
-                    _active={{
-                      bg: activeAdd ? 'green.200' : 'green.200',
-                      transform: 'scale(0.95)',
-                    }}
-                    transition="all 0.2s"
-                  >
-                    <Link href={add.to}>
-                      <FiPlus />
-                    </Link>
-                  </IconButton>
+                  <Link href={add.to}>
+                    <IconButton
+                      aria-label={add.label}
+                      size="sm"
+                      fontSize="16px"
+                      borderRadius="lg"
+                      variant={activeAdd ? 'ghost' : 'ghost'}
+                      colorScheme={activeAdd ? 'green' : undefined}
+                      color={
+                        activeAdd ? 'brandPrimary.500' : 'brandPrimary.500'
+                      }
+                      bg={activeAdd ? 'brandBase.200' : 'transparent'}
+                      border={
+                        activeAdd
+                          ? '1px solid var(--chakra-colors-green-200)'
+                          : 'none'
+                      }
+                      _hover={{
+                        bg: activeAdd ? 'brandBase.300' : 'brandBase.200',
+                        color: activeAdd ? 'white' : 'brandPrimary.500',
+                        transform: 'scale(1.08)',
+                      }}
+                      _active={{
+                        bg: activeAdd ? 'brandBase.200' : 'brandBase.200',
+                        transform: 'scale(0.95)',
+                      }}
+                      transition="all 0.2s"
+                    >
+                      <ICONS.ADD />
+                    </IconButton>
+                  </Link>
                 </Box>
               )}
             </Flex>
@@ -434,14 +434,16 @@ export function SidenavItems({
             <Accordion.Item value={item.to}>
               <Box
                 borderRadius="xl"
-                bg={isMenuItemActive(item) ? activeBg : 'transparent'}
+                bg={isMenuItemActive(item) ? 'brandBase.200' : 'transparent'}
                 border="2px solid"
                 borderColor={
-                  isMenuItemActive(item) ? borderColor : 'transparent'
+                  isMenuItemActive(item) ? 'brandPrimary.500' : 'transparent'
                 }
                 transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
                 _hover={{
-                  bg: isMenuItemActive(item) ? activeBg : hoverBg,
+                  bg: isMenuItemActive(item)
+                    ? 'brandBase.200'
+                    : 'brandBase.200',
                   transform: 'translateY(-1px)',
                   shadow: 'md',
                 }}
@@ -455,7 +457,7 @@ export function SidenavItems({
                     top="0"
                     bottom="0"
                     w="4px"
-                    bg="green.500"
+                    bg="brandPrimary.500"
                     borderRadius="0 4px 4px 0"
                   />
                 )}
@@ -473,7 +475,9 @@ export function SidenavItems({
                       as={item.icon}
                       boxSize="20px"
                       color={
-                        isMenuItemActive(item) ? activeColor : inactiveColor
+                        isMenuItemActive(item)
+                          ? 'brandPrimary.500'
+                          : 'brandSecondary.500'
                       }
                       transition="all 0.2s"
                     />
@@ -484,7 +488,9 @@ export function SidenavItems({
                           isMenuItemActive(item) ? 'semibold' : 'medium'
                         }
                         color={
-                          isMenuItemActive(item) ? activeTextColor : textColor
+                          isMenuItemActive(item)
+                            ? 'brandPrimary.500'
+                            : 'brandBase.content'
                         }
                         fontSize="sm"
                         transition="all 0.2s"
@@ -500,22 +506,16 @@ export function SidenavItems({
                       {renderNewIndicator(item.isNew)}
                       {renderBadge(item.badge)}
                       <Accordion.ItemIndicator>
-                        <IconButton
-                          aria-label="Expandir menu"
-                          size="sm"
-                          variant="ghost"
-                          fontSize="16px"
-                          borderRadius="lg"
-                          color="green.500"
-                          _hover={{
-                            bg: 'green.100',
-                            color: 'green.600',
-                            transform: 'scale(1.1)',
-                          }}
+                        <Box
+                          as="span"
+                          display="flex"
+                          alignItems="center"
+                          justifyContent="center"
+                          color="brandPrimary.500"
                           transition="all 0.2s"
                         >
-                          <FiChevronDown />
-                        </IconButton>
+                          <Icon as={ICONS.DROPDOWN} boxSize="16px" />
+                        </Box>
                       </Accordion.ItemIndicator>
                     </Flex>
                   )}
@@ -525,7 +525,7 @@ export function SidenavItems({
                 <Accordion.ItemBody pb={2} pl={6} pr={2}>
                   <Box
                     borderLeft="2px solid"
-                    borderColor={borderColor}
+                    borderColor="brandPrimary.500"
                     ml="10px"
                     pl="16px"
                   >
@@ -539,13 +539,17 @@ export function SidenavItems({
                         <Link
                           href={mi.disabled ? '#' : mi.to}
                           display="block"
-                          bg={isItemActive(mi.to) ? activeBg : 'transparent'}
+                          bg={
+                            isItemActive(mi.to)
+                              ? 'brandBase.200'
+                              : 'transparent'
+                          }
                           w="full"
                           borderRadius="lg"
                           mb={1}
                           transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
                           _hover={{
-                            bg: mi.disabled ? 'transparent' : hoverBg,
+                            bg: mi.disabled ? 'transparent' : 'brandBase.200',
                             transform: mi.disabled ? 'none' : 'translateX(6px)',
                             shadow: mi.disabled ? 'none' : 'sm',
                             textDecoration: 'none',
@@ -554,7 +558,9 @@ export function SidenavItems({
                           opacity={mi.disabled ? 0.5 : 1}
                           border="1px solid"
                           borderColor={
-                            isItemActive(mi.to) ? borderColor : 'transparent'
+                            isItemActive(mi.to)
+                              ? 'brandPrimary.500'
+                              : 'transparent'
                           }
                           position="relative"
                           overflow="hidden"
@@ -566,7 +572,7 @@ export function SidenavItems({
                               top="0"
                               bottom="0"
                               w="3px"
-                              bg="green.500"
+                              bg="brandPrimary.500"
                               borderRadius="0 2px 2px 0"
                             />
                           )}
@@ -575,7 +581,9 @@ export function SidenavItems({
                               minW="6px"
                               h="6px"
                               bg={
-                                isItemActive(mi.to) ? 'green.500' : 'gray.300'
+                                isItemActive(mi.to)
+                                  ? 'brandPrimary.500'
+                                  : 'brandBase.300'
                               }
                               borderRadius="full"
                               mr={3}
@@ -591,8 +599,8 @@ export function SidenavItems({
                               }
                               color={
                                 isItemActive(mi.to)
-                                  ? activeTextColor
-                                  : textColor
+                                  ? 'brandPrimary.500'
+                                  : 'brandBase.content'
                               }
                               transition="all 0.2s"
                             >
@@ -630,15 +638,19 @@ export function SidenavItems({
             justifyContent={isCollapsed ? 'center' : 'flex-start'}
             px={isCollapsed ? 0 : '20px'}
             py={isCollapsed ? 0 : '16px'}
-            bg={active ? activeBg : 'transparent'}
+            bg={active ? 'brandBase.200' : 'transparent'}
             w={isCollapsed ? '65px' : 'full'}
             h={isCollapsed ? '65px' : 'auto'}
             borderRadius="xl"
             border="2px solid"
-            borderColor={active ? borderColor : 'transparent'}
+            borderColor={active ? 'brandPrimary.500' : 'transparent'}
             transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
             _hover={{
-              bg: item.disabled ? 'transparent' : active ? activeBg : hoverBg,
+              bg: item.disabled
+                ? 'transparent'
+                : active
+                  ? 'brandBase.200'
+                  : 'brandBase.200',
               transform: item.disabled ? 'none' : 'translateY(-1px)',
               shadow: item.disabled ? 'none' : 'md',
               textDecoration: 'none',
@@ -654,14 +666,14 @@ export function SidenavItems({
                 top="0"
                 bottom="0"
                 w="4px"
-                bg="green.500"
+                bg="brandPrimary.500"
                 borderRadius="0 4px 4px 0"
               />
             )}
             <Icon
               as={item.icon}
               boxSize="20px"
-              color={active ? activeColor : inactiveColor}
+              color={active ? 'brandPrimary.500' : 'brandSecondary.500'}
               transition="all 0.2s"
             />
             {!isCollapsed && (
@@ -669,7 +681,7 @@ export function SidenavItems({
                 <Text
                   ml="4"
                   fontWeight={active ? 'semibold' : 'medium'}
-                  color={active ? activeTextColor : textColor}
+                  color={active ? 'brandPrimary.500' : 'brandBase.content'}
                   fontSize="sm"
                   transition="all 0.2s"
                 >

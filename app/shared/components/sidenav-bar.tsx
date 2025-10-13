@@ -9,11 +9,15 @@ import {
   Portal,
   CloseButton,
 } from '@chakra-ui/react';
-import { FiChevronLeft, FiChevronRight, FiDownload } from 'react-icons/fi';
+import { useNavigate } from 'react-router';
+
+import { ICONS } from '~/shared/constants/icons';
 
 import { useSidenav } from './sidenav/sidenav-context';
 import SidenavItems from './sidenav/sidenav-items';
 import { getNavItems } from './sidenav/SideNavItems';
+import { PATHS } from '../constants/path';
+import USER_LOGGED from '../constants/user';
 
 export default function SidenavBar({
   isCollapsed,
@@ -22,19 +26,8 @@ export default function SidenavBar({
   isCollapsed: boolean;
   onToggleCollapse: () => void;
 }): React.ReactNode {
-  const navItems = getNavItems();
-
-  // Colores con mejor contraste y gradientes modernos
-  const bg = 'gray.800';
-  const borderColor = 'gray.700';
-  const scrollbarThumbColor = '#48BB78';
-  const scrollbarThumbHover = '#38A169';
-
-  const shadowColor = 'rgba(0, 0, 0, 0.3)';
-
-  // Gradiente moderno para el header
-  const headerBg = 'linear(135deg, green.500 0%, green.700 100%)';
-
+  const navigate = useNavigate();
+  const navItems = getNavItems(USER_LOGGED.role);
   const { open, onClose } = useSidenav();
 
   return (
@@ -46,17 +39,17 @@ export default function SidenavBar({
         top="0"
         h="100vh"
         w={{ base: 0, md: isCollapsed ? '100px' : '280px' }}
-        bg={bg}
+        bg="brandBase.100"
         borderRight="1px solid"
-        borderColor={borderColor}
-        boxShadow={`0 4px 20px ${shadowColor}`}
+        borderColor="brandBase.300"
+        boxShadow="0 4px 20px rgba(0, 0, 0, 0.1)"
         overflow="hidden"
         transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
         zIndex={10}
       >
         {/* Header con gradiente moderno */}
         <Box
-          bgGradient={headerBg}
+          bgGradient="linear(135deg, brandPrimary.500 0%, brandAccent.500 100%)"
           position="relative"
           _after={{
             content: '""',
@@ -65,7 +58,7 @@ export default function SidenavBar({
             left: '0',
             right: '0',
             height: '1px',
-            bg: 'whiteAlpha.200',
+            bg: 'whiteAlpha.400',
           }}
           h={'90px'}
         >
@@ -90,14 +83,14 @@ export default function SidenavBar({
             >
               <Box
                 p="2"
-                bg="whiteAlpha.200"
+                bg="whiteAlpha.400"
                 borderRadius="xl"
                 backdropFilter="blur(10px)"
                 border="1px solid"
                 borderColor="whiteAlpha.300"
               >
-                <Icon boxSize="8" color="white">
-                  <FiDownload />
+                <Icon boxSize="8" color="brandPrimary.500">
+                  <ICONS.APP_LOGO />
                 </Icon>
               </Box>
               {!isCollapsed && (
@@ -105,11 +98,11 @@ export default function SidenavBar({
                   ml="2"
                   fontSize="md"
                   fontWeight="bold"
-                  color="white"
+                  color="brandPrimary.500"
                   letterSpacing="wide"
                   textShadow="0 2px 4px rgba(0,0,0,0.2)"
                 >
-                  Banamétricas
+                  Payments App
                 </Text>
               )}
             </Flex>
@@ -117,22 +110,22 @@ export default function SidenavBar({
             {/* Botón de colapsar con mejor diseño */}
             <IconButton
               aria-label="Colapsar sidebar"
-              size="sm"
+              size="md"
               variant="ghost"
-              color="white"
+              color="brandPrimary.500"
               onClick={onToggleCollapse}
               borderRadius="lg"
-              bg="whiteAlpha.200"
+              bg="brandBase.200"
               backdropFilter="blur(10px)"
               border="1px solid"
-              borderColor="whiteAlpha.300"
+              borderColor="brandBase.300"
               _hover={{
-                bg: 'whiteAlpha.300',
+                bg: 'brandBase.200',
                 transform: 'scale(1.1)',
               }}
               transition="all 0.2s"
             >
-              {isCollapsed ? <FiChevronRight /> : <FiChevronLeft />}
+              {isCollapsed ? <ICONS.EXPAND /> : <ICONS.COLLAPSE />}
             </IconButton>
           </Flex>
         </Box>
@@ -152,11 +145,11 @@ export default function SidenavBar({
               background: 'transparent',
             },
             '&::-webkit-scrollbar-thumb': {
-              background: scrollbarThumbColor,
+              background: '#3B82F6',
               borderRadius: '3px',
             },
             '&::-webkit-scrollbar-thumb:hover': {
-              background: scrollbarThumbHover,
+              background: '#3B82F6',
             },
           }}
         >
@@ -164,22 +157,22 @@ export default function SidenavBar({
         </Box>
 
         {/* Footer con gradiente sutil */}
-        <Box
-          h="60px"
-          bgGradient={'linear(to-t, gray.700 0%, transparent 100%)'}
-          borderTop="1px solid"
-          borderColor={borderColor}
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-          px="4"
-        >
-          {!isCollapsed && (
-            <Text fontSize="xs" color={borderColor} textAlign="center">
-              © 2025 BanaTech
+        {!isCollapsed && (
+          <Box
+            h="60px"
+            bgGradient="linear(to-t, brandBase.200 0%, transparent 100%)"
+            borderTop="1px solid"
+            borderColor="brandBase.300"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            px="4"
+          >
+            <Text fontSize="xs" color="brandBase.content" textAlign="center">
+              © 2025 Payments App
             </Text>
-          )}
-        </Box>
+          </Box>
+        )}
       </Flex>
 
       {/* DRAWER para móvil con mejor diseño */}
@@ -192,13 +185,17 @@ export default function SidenavBar({
         <Portal>
           <Drawer.Backdrop backdropFilter="blur(4px)" />
           <Drawer.Positioner>
-            <Drawer.Content borderRadius="0 20px 20px 0" shadow="2xl" bg={bg}>
+            <Drawer.Content
+              borderRadius="0 20px 20px 0"
+              shadow="2xl"
+              bg="brandBase.100"
+            >
               <Drawer.CloseTrigger asChild position="absolute" mt="6" mr="4">
                 <CloseButton
                   size="lg"
                   borderRadius="full"
                   _hover={{
-                    bg: 'gray.700',
+                    bg: 'brandBase.200',
                     transform: 'scale(1.1)',
                   }}
                   transition="all 0.2s"
@@ -207,7 +204,7 @@ export default function SidenavBar({
               <Drawer.Body p="0">
                 {/* Header dentro del drawer con gradiente */}
                 <Box
-                  bgGradient={headerBg}
+                  bgGradient="linear(135deg, brandPrimary.500 0%, brandAccent.500 100%)"
                   position="relative"
                   _after={{
                     content: '""',
@@ -231,7 +228,7 @@ export default function SidenavBar({
                       cursor="pointer"
                       onClick={() => {
                         onClose();
-                        window.location.assign('/dashboard');
+                        void navigate(PATHS.DASHBOARD);
                       }}
                       transition="all 0.2s"
                       _hover={{
@@ -246,19 +243,19 @@ export default function SidenavBar({
                         border="1px solid"
                         borderColor="whiteAlpha.300"
                       >
-                        <Icon boxSize="8" color="white">
-                          <FiDownload />
+                        <Icon boxSize="8" color="brandPrimary.500">
+                          <ICONS.APP_LOGO />
                         </Icon>
                       </Box>
                       <Text
                         ml="4"
                         fontSize="xl"
                         fontWeight="bold"
-                        color="white"
+                        color="brandPrimary.500"
                         letterSpacing="wide"
                         textShadow="0 2px 4px rgba(0,0,0,0.2)"
                       >
-                        BanaTech
+                        Payments App
                       </Text>
                     </Flex>
                   </Flex>
@@ -276,11 +273,11 @@ export default function SidenavBar({
                       background: 'transparent',
                     },
                     '&::-webkit-scrollbar-thumb': {
-                      background: 'gray.600',
+                      background: '#3B82F6',
                       borderRadius: '3px',
                     },
                     '&::-webkit-scrollbar-thumb:hover': {
-                      background: 'gray.500',
+                      background: '#3B82F6',
                     },
                   }}
                 >
@@ -290,16 +287,20 @@ export default function SidenavBar({
                 {/* Footer en drawer */}
                 <Box
                   h="60px"
-                  bgGradient={'linear(to-t, gray.700 0%, transparent 100%)'}
+                  bgGradient="linear(to-t, brandBase.200 0%, transparent 100%)"
                   borderTop="1px solid"
-                  borderColor={borderColor}
+                  borderColor="brandBase.300"
                   display="flex"
                   alignItems="center"
                   justifyContent="center"
                   px="4"
                 >
-                  <Text fontSize="xs" color={'gray.400'} textAlign="center">
-                    © 2025 BanaTech
+                  <Text
+                    fontSize="xs"
+                    color="brandSecondary.500"
+                    textAlign="center"
+                  >
+                    © 2025 Payments App
                   </Text>
                 </Box>
               </Drawer.Body>

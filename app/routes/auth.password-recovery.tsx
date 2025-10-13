@@ -22,7 +22,7 @@ export function meta(_args: Route.MetaArgs): Route.MetaDescriptors {
   ];
 }
 
-export default function PasswordRecovery(): JSX.Element {
+export default function PasswordRecoveryPage(): JSX.Element {
   const {
     register,
     handleSubmit,
