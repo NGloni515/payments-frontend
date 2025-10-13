@@ -11,10 +11,10 @@ import {
   CloseButton,
 } from '@chakra-ui/react';
 import React from 'react';
-import { FiChevronLeft, FiChevronRight, FiDownload } from 'react-icons/fi';
 import { useNavigate } from 'react-router';
 
-import { PATHS } from '~/shared/path';
+import { ICONS } from '~/shared/constants/icons';
+import { PATHS } from '~/shared/constants/path';
 
 import { useSidenav } from './sidenav-context';
 import SidenavItems, { type SidenavItem } from './sidenav-items';
@@ -27,9 +27,6 @@ export function Sidenav({ navItems }: SidenavProps): React.ReactNode {
   const { open, onClose } = useSidenav();
   const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = React.useState(false);
-
-  const bg = 'gray.900';
-  const borderColor = 'gray.700';
 
   const handleLogoClick = (): void => {
     void navigate(PATHS.DASHBOARD);
@@ -60,9 +57,9 @@ export function Sidenav({ navItems }: SidenavProps): React.ReactNode {
           top="0"
           left="0"
           zIndex="999"
-          bg={bg}
+          bg="brandBase.100"
           borderBottom="1px solid"
-          borderColor={borderColor}
+          borderColor="brandBase.300"
           alignItems="center"
           justifyContent="space-between"
           boxShadow="sm"
@@ -78,12 +75,12 @@ export function Sidenav({ navItems }: SidenavProps): React.ReactNode {
             }}
           >
             <Icon boxSize={8}>
-              <FiDownload />
+              <ICONS.APP_LOGO />
             </Icon>
             {!isCollapsed && (
               <Center ml="12px">
-                <Text fontSize="2xl" fontWeight="bold" color="green.500">
-                  BanaTech
+                <Text fontSize="2xl" fontWeight="bold" color="brandPrimary.500">
+                  Payments App
                 </Text>
               </Center>
             )}
@@ -95,13 +92,13 @@ export function Sidenav({ navItems }: SidenavProps): React.ReactNode {
             size="sm"
             variant="ghost"
             onClick={toggleCollapse}
-            color="gray.500"
+            color="brandSecondary.500"
             _hover={{
-              bg: 'green.50',
-              color: 'green.600',
+              bg: 'brandBase.200',
+              color: 'brandPrimary.500',
             }}
           >
-            {isCollapsed ? <FiChevronRight /> : <FiChevronLeft />}
+            {isCollapsed ? <ICONS.EXPAND /> : <ICONS.COLLAPSE />}
           </IconButton>
         </Flex>
 
@@ -134,17 +131,17 @@ export function Sidenav({ navItems }: SidenavProps): React.ReactNode {
               >
                 <CloseButton
                   size="sm"
-                  color="gray.500"
+                  color="brandSecondary.500"
                   _hover={{
-                    bg: 'red.50',
-                    color: 'red.600',
+                    bg: 'brandBase.200',
+                    color: 'brandError.500',
                   }}
                 />
               </Drawer.CloseTrigger>
               <Drawer.Header
                 py="20px"
                 borderBottom="1px solid"
-                borderColor={borderColor}
+                borderColor="brandBase.300"
               >
                 <Flex
                   cursor="pointer"
@@ -156,11 +153,15 @@ export function Sidenav({ navItems }: SidenavProps): React.ReactNode {
                   }}
                 >
                   <Icon boxSize={8}>
-                    <FiDownload />
+                    <ICONS.APP_LOGO />
                   </Icon>
                   <Center ml="12px">
-                    <Text fontSize="2xl" fontWeight="bold" color="green.500">
-                      BanaTech
+                    <Text
+                      fontSize="2xl"
+                      fontWeight="bold"
+                      color="brandPrimary.500"
+                    >
+                      Payments App
                     </Text>
                   </Center>
                 </Flex>

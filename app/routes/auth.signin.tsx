@@ -9,7 +9,7 @@ import Button from '~/shared/components/ui/button';
 import Card from '~/shared/components/ui/card';
 import { toaster } from '~/shared/components/ui/toaster';
 import FormInput from '~/shared/form/form-input';
-import { PATHS } from '~/shared/path';
+import { PATHS } from '~/shared/constants/path';
 import { HttpServiceError } from '~/shared/utils';
 
 import type { Route } from './+types/auth.signin';
@@ -23,7 +23,7 @@ export function meta(_args: Route.MetaArgs): Route.MetaDescriptors {
   ];
 }
 
-export default function SignIn(): JSX.Element {
+export default function SignInPage(): JSX.Element {
   const navigate = useNavigate();
 
   const {

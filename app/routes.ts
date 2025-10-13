@@ -5,7 +5,7 @@ import {
   layout,
 } from '@react-router/dev/routes';
 
-import { PATHS } from './shared/path';
+import { PATHS } from './shared/constants/path';
 
 export default [
   index('routes/home.tsx'),
@@ -16,5 +16,9 @@ export default [
   ]),
   layout('routes/main.layout.tsx', [
     route(PATHS.DASHBOARD, 'routes/dashboard.tsx'),
+    route(PATHS.CLIENTES, 'routes/clients.tsx'),
+    route(PATHS.PAGOS, 'routes/payments.tsx'),
+    route(PATHS.API_KEYS, 'routes/api-keys.tsx'),
+    route(PATHS.WEB_BOOK, 'routes/web-book.tsx'),
   ]),
 ] satisfies RouteConfig;
