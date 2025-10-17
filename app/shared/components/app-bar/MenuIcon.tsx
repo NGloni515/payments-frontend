@@ -12,8 +12,8 @@ import {
   Badge,
 } from '@chakra-ui/react';
 
+import { useAuth } from '~/auth/auth.context';
 import { ICONS } from '~/shared/constants/icons';
-import USER_LOGGED from '~/shared/constants/user';
 
 import { getTopBarItems } from './MenuIconItem';
 
@@ -27,7 +27,8 @@ export interface MenuItemProps {
 }
 
 export default function MenuIcon(): JSX.Element {
-  const menuItems = getTopBarItems(USER_LOGGED);
+  const { user, logout } = useAuth();
+  const menuItems = getTopBarItems(user!);
 
   return (
     <Menu.Root>
@@ -89,10 +90,10 @@ export default function MenuIcon(): JSX.Element {
                     fontWeight="semibold"
                     color="brandBase.content"
                   >
-                    {USER_LOGGED.name}
+                    {user?.firstname + ' ' + user?.lastname || 'Usuario'}
                   </Heading>
                   <Text fontSize="sm" color="brandSecondary.500">
-                    {USER_LOGGED.email}
+                    {user?.email || 'usuario@example.com'}
                   </Text>
                 </Box>
                 <Badge
@@ -112,48 +113,51 @@ export default function MenuIcon(): JSX.Element {
             {/* Menu items modernos */}
             <Menu.ItemGroup>
               {menuItems.map((item, index) => (
-                <Menu.Item key={index} value={item.to} asChild>
-                  <a
-                    href={item.to}
-                    style={{
-                      display: 'block',
-                      textDecoration: 'none',
+                <Menu.Item
+                  key={index}
+                  value={item.to}
+                  onClick={() => {
+                    if (item.label === 'Cerrar sesión') {
+                      logout();
+                    } else {
+                      window.location.href = item.to;
+                    }
+                  }}
+                >
+                  <Box
+                    px={4}
+                    py={3}
+                    mx={2}
+                    borderRadius="lg"
+                    transition="all 0.2s"
+                    cursor="pointer"
+                    _hover={{
+                      bg: 'brandBase.200',
+                      transform: 'translateX(4px)',
+                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
+                    }}
+                    _active={{
+                      bg: 'brandBase.200',
                     }}
                   >
-                    <Box
-                      px={4}
-                      py={3}
-                      mx={2}
-                      borderRadius="lg"
-                      transition="all 0.2s"
-                      _hover={{
-                        bg: 'brandBase.200',
-                        transform: 'translateX(4px)',
-                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-                      }}
-                      _active={{
-                        bg: 'brandBase.200',
-                      }}
-                    >
-                      <HStack gap={3}>
-                        <Box
-                          p={2}
-                          borderRadius="lg"
-                          bg="brandBase.200"
-                          color="brandBase.content"
-                        >
-                          <Icon as={item.icon} boxSize={4} />
-                        </Box>
-                        <Text
-                          fontWeight="medium"
-                          color="brandBase.content"
-                          fontSize="sm"
-                        >
-                          {item.label}
-                        </Text>
-                      </HStack>
-                    </Box>
-                  </a>
+                    <HStack gap={3}>
+                      <Box
+                        p={2}
+                        borderRadius="lg"
+                        bg="brandBase.200"
+                        color="brandBase.content"
+                      >
+                        <Icon as={item.icon} boxSize={4} />
+                      </Box>
+                      <Text
+                        fontWeight="medium"
+                        color="brandBase.content"
+                        fontSize="sm"
+                      >
+                        {item.label}
+                      </Text>
+                    </HStack>
+                  </Box>
                 </Menu.Item>
               ))}
             </Menu.ItemGroup>

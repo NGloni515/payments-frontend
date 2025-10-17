@@ -3,13 +3,13 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 
+import { useAuth } from '~/auth/auth.context';
 import { signUpSchema } from '~/auth/auth.schema';
-import authService from '~/auth/auth.service';
 import Button from '~/shared/components/ui/button';
 import Card from '~/shared/components/ui/card';
 import { toaster } from '~/shared/components/ui/toaster';
-import FormInput from '~/shared/form/form-input';
 import { PATHS } from '~/shared/constants/path';
+import FormInput from '~/shared/form/form-input';
 import { HttpServiceError } from '~/shared/utils';
 
 import type { Route } from './+types/auth.signup';
@@ -24,6 +24,7 @@ export function meta(_args: Route.MetaArgs): Route.MetaDescriptors {
 }
 
 export default function SignUpPage(): JSX.Element {
+  const { signUp } = useAuth();
   const navigate = useNavigate();
 
   const {
@@ -44,17 +45,24 @@ export default function SignUpPage(): JSX.Element {
     });
 
     try {
-      const response = await authService.signUp(data);
-      console.log('Registro exitoso:', response);
+      const isSignedUp = await signUp(data);
+      if (isSignedUp) {
+        toaster.update(toastId, {
+          title: '¡Cuenta creada!',
+          description: 'Tu cuenta ha sido creada exitosamente',
+          type: 'success',
+          duration: 3000,
+        });
 
-      toaster.update(toastId, {
-        title: '¡Cuenta creada!',
-        description: 'Tu cuenta ha sido creada exitosamente',
-        type: 'success',
-        duration: 3000,
-      });
-
-      await Promise.resolve(navigate(PATHS.DASHBOARD));
+        void navigate(PATHS.DASHBOARD);
+      } else {
+        toaster.update(toastId, {
+          title: 'Error al crear la cuenta',
+          description: 'Por favor, intenta de nuevo.',
+          type: 'error',
+          duration: 5000,
+        });
+      }
     } catch (err) {
       if (err instanceof HttpServiceError) {
         console.error('Error en registro:', err);

@@ -1,6 +1,6 @@
 import { AiOutlineUser } from 'react-icons/ai';
 import { BsCreditCard, BsPeople, BsPersonGear } from 'react-icons/bs';
-import { FaCogs, FaPowerOff } from 'react-icons/fa';
+import { FaCogs, FaPowerOff, FaSpinner } from 'react-icons/fa';
 import {
   FiChevronDown,
   FiChevronLeft,
@@ -17,6 +17,8 @@ export const ICONS = {
   ADD: FiPlus,
   APP_LOGO: FiDownload,
   MENU: FiMenu,
+
+  SPINNER: FaSpinner,
 
   CLIENTS: BsPeople,
   PAYMENTS: BsCreditCard,

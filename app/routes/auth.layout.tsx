@@ -1,9 +1,18 @@
 import { Box, Container, Flex, Heading, Stack } from '@chakra-ui/react';
-import { Outlet } from 'react-router';
+import { Navigate, Outlet } from 'react-router';
+
+import { useAuth } from '~/auth/auth.context';
+import { PATHS } from '~/shared/constants/path';
 
 import type { JSX } from 'react';
 
 export default function AuthLayout(): JSX.Element {
+  const { user } = useAuth();
+
+  if (user) {
+    return <Navigate to={PATHS.DASHBOARD} replace />;
+  }
+
   return (
     <Flex minH="100vh" align="center" justify="center" bg="brandBase.300" p={4}>
       <Container maxW={{ base: 'sm', md: 'md', lg: 'lg' }} w="full">

@@ -11,13 +11,14 @@ import {
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router';
 
+import { useAuth } from '~/auth/auth.context';
 import { ICONS } from '~/shared/constants/icons';
 
 import { useSidenav } from './sidenav/sidenav-context';
 import SidenavItems from './sidenav/sidenav-items';
-import { getNavItems } from './sidenav/SideNavItems';
 import { PATHS } from '../constants/path';
-import USER_LOGGED from '../constants/user';
+import { getNavItems } from './sidenav/SideNavItems';
+import { ROLES } from '../constants/role';
 
 export default function SidenavBar({
   isCollapsed,
@@ -27,7 +28,7 @@ export default function SidenavBar({
   onToggleCollapse: () => void;
 }): React.ReactNode {
   const navigate = useNavigate();
-  const navItems = getNavItems(USER_LOGGED.role);
+  const { user } = useAuth();
   const { open, onClose } = useSidenav();
 
   return (
@@ -153,7 +154,10 @@ export default function SidenavBar({
             },
           }}
         >
-          <SidenavItems navItems={navItems} isCollapsed={isCollapsed} />
+          <SidenavItems
+            navItems={getNavItems(user?.role ?? ROLES.USER)}
+            isCollapsed={isCollapsed}
+          />
         </Box>
 
         {/* Footer con gradiente sutil */}
@@ -281,7 +285,10 @@ export default function SidenavBar({
                     },
                   }}
                 >
-                  <SidenavItems navItems={navItems} isCollapsed={false} />
+                  <SidenavItems
+                    navItems={getNavItems(user?.role ?? ROLES.USER)}
+                    isCollapsed={false}
+                  />
                 </Box>
 
                 {/* Footer en drawer */}
