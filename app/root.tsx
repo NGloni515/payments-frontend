@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
 } from 'react-router';
 
+import { AuthProvider } from './auth/auth.context';
 import { Toaster } from './shared/components/ui/toaster';
 import { corporateSystem } from './shared/theme';
 
@@ -43,8 +44,10 @@ export function Layout({
       </head>
       <body>
         <ChakraProvider value={corporateSystem}>
-          {children}
-          <Toaster />
+          <AuthProvider>
+            {children}
+            <Toaster />
+          </AuthProvider>
         </ChakraProvider>
         <ScrollRestoration />
         <Scripts />

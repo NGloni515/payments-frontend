@@ -1,8 +1,8 @@
 import { ICONS } from '~/shared/constants/icons';
 import { PATHS } from '~/shared/constants/path';
+import { ROLES } from '~/shared/constants/role';
 
 import type { SidenavItem, SidenavMenuItem } from './sidenav-items';
-import type { ROLES } from '~/shared/constants/role';
 
 export function getNavItems(role: ROLES): SidenavItem[] {
   const settingsMenu: SidenavMenuItem[] = [
@@ -11,8 +11,8 @@ export function getNavItems(role: ROLES): SidenavItem[] {
       to: PATHS.API_KEYS,
     },
     {
-      label: 'Web Book',
-      to: PATHS.WEB_BOOK,
+      label: 'Web Hook',
+      to: PATHS.WEB_HOOK,
     },
   ];
 
@@ -21,13 +21,13 @@ export function getNavItems(role: ROLES): SidenavItem[] {
       icon: ICONS.CLIENTS,
       label: 'Clientes',
       to: PATHS.CLIENTES,
-      allowedRoles: ['USER'],
+      allowedRoles: [ROLES.USER, ROLES.ADMIN],
     },
     {
       icon: ICONS.PAYMENTS,
       label: 'Pagos',
       to: PATHS.PAGOS,
-      allowedRoles: ['USER'],
+      allowedRoles: [ROLES.USER, ROLES.ADMIN],
     },
     {
       icon: ICONS.SETTINGS,
@@ -35,7 +35,7 @@ export function getNavItems(role: ROLES): SidenavItem[] {
       isMenu: true,
       to: PATHS.API_KEYS,
       menu: settingsMenu,
-      allowedRoles: ['USER'],
+      allowedRoles: [ROLES.USER, ROLES.ADMIN],
     },
   ];
 

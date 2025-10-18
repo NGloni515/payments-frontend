@@ -19,6 +19,6 @@ export default [
     route(PATHS.CLIENTES, 'routes/clients.tsx'),
     route(PATHS.PAGOS, 'routes/payments.tsx'),
     route(PATHS.API_KEYS, 'routes/api-keys.tsx'),
-    route(PATHS.WEB_BOOK, 'routes/web-book.tsx'),
+    route(PATHS.WEB_HOOK, 'routes/web-hook.tsx'),
   ]),
 ] satisfies RouteConfig;

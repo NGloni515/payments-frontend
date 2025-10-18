@@ -12,5 +12,5 @@ export const PATHS = {
   CLIENTES: '/clients',
   PAGOS: '/payments',
   API_KEYS: '/settings/api-keys',
-  WEB_BOOK: '/settings/web-book',
+  WEB_HOOK: '/settings/web-hook',
 };

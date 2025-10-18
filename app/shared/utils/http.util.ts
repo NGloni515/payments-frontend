@@ -1,4 +1,4 @@
-import { STORAGE_KEYS } from './storage.util';
+import { STORAGE_KEYS } from '~/shared/constants/storage-keys';
 
 export interface ApiError {
   error: string;
@@ -37,9 +37,9 @@ export function getHeaders(includeAuth = false): HeadersInit {
   };
 
   if (includeAuth) {
-    const token = localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN);
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+    const accessToken = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+    if (accessToken) {
+      headers['Authorization'] = `Bearer ${accessToken}`;
     }
   }
 
